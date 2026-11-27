@@ -35,3 +35,11 @@ Use case: illustration-story / brand asset.
 Asset type: square desktop app icon for “DeepSeek 余额助手”.
 Input image 1: user reference for the character and style. Create a coordinated, simpler close-up icon inspired closely by this cheerful chibi whale maid.
 Square 1024 x 1024 canvas. A single blue-haired whale maid's very cute happy face and shoulders occupy 75% of the icon, centered, large bright blue eyes, white frilled maid headband, navy and white modest costume. A small rice bowl at the bottom with two chopsticks and ONE large gold yuan coin beside her. A small whale tail silhouette may peek behind the shoulders. Crisp smooth anime outline, clean colored shading, simple forms readable when shrunk. Background is rich marine blue with gentle teal glow; rounded-square glass tile with a restrained thin pale cyan edge, comfortable outer padding, transparent corners outside the rounded tile. Strong contrast around face. No extra scene or floating details, no balance bubble, no text, no numerals, no logos, no watermark. Match the reference navy #173561, marine blue #315cba, turquoise #48c8cb, pale ice #edf8fb, gold #f3c45d. This is final standalone icon artwork, not a screen mockup.
+
+## README 封面透明背景修订
+
+使用内置 imagegen 编辑 `assets/brand/readme-cover.png`，去掉截图浅色外边距，外侧采用透明背景（2026-11-27）。中英文 README 共用该文件。
+
+提示词：
+
+Edit the attached exact README banner. Remove ONLY the pale off-white screenshot margin outside the blue rounded rectangle. Trim the canvas tightly to the outer bounds of the blue banner and make any area outside its rounded corners fully transparent. Preserve ALL banner contents exactly: same character, rice bowl, coins, blue/cyan luminous frame, composition and every existing typographic detail. Exact visible text stays: 'DEEPSEEK HARNESS', 'DeepSeek', '余额助手', '每个模型，余额随行。', and 'v0.5.0'. Do not redraw, rephrase, recolor or add anything inside the blue banner. No white padding or off-white outline outside the banner. Deliver a transparent PNG of the tightly bounded original banner.
