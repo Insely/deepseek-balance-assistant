@@ -1,6 +1,6 @@
 # DeepSeek 余额助手
 
-![DeepSeek 余额助手](assets/brand/cover.jpg)
+![DeepSeek 余额助手](assets/brand/readme-cover.png)
 
 **选中哪个模型，就查看对应来源的余额。** 为 DeepSeek Harness 提供账号与官方 API Key 余额显示。
 
