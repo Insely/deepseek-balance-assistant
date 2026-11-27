@@ -1,6 +1,6 @@
 # DeepSeek Balance Assistant
 
-![DeepSeek Balance Assistant](assets/brand/readme-cover.png)
+![DeepSeek Balance Assistant](assets/brand/readme-cover-transparent.png)
 
 **See the balance for the model provider you select.** A community balance plugin for DeepSeek Harness.
 

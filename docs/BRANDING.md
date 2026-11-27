@@ -38,7 +38,7 @@ Square 1024 x 1024 canvas. A single blue-haired whale maid's very cute happy fac
 
 ## README 封面透明背景修订
 
-使用内置 imagegen 编辑 `assets/brand/readme-cover.png`，去掉截图浅色外边距，外侧采用透明背景（2026-11-27）。中英文 README 共用该文件。
+使用内置 imagegen 编辑 `assets/brand/readme-cover-transparent.png`，去掉截图浅色外边距，外侧采用透明背景（2026-11-27）。中英文 README 共用该文件。
 
 提示词：
 
