@@ -1,0 +1,53 @@
+:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; color: #173561; background: #f3f8fb; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { padding: 22px 28px 18px; max-width: 680px; margin: auto; }
+.hero { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 2 / 1; border-radius: 17px; background: #173561; color: #edf8fb; }
+.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.hero-copy { position: absolute; left: 7%; top: 18%; }
+.eyebrow { color: #b4edf1; font-size: 8px; font-weight: 650; letter-spacing: 1.25px; margin-bottom: 11px; }
+h1 { font-size: clamp(24px, 5.4vw, 35px); line-height: 1.15; letter-spacing: -.8px; margin: 0 0 12px; font-weight: 700; }
+p { margin: 0; }
+.subtitle { font-size: 10px; color: #d0f4f4; }
+.version { position: absolute; right: 18px; top: 15px; font-size: 10px; color: #edf8fb; background: #17356199; border-radius: 12px; padding: 3px 7px; }
+.intro { font-size: 13px; line-height: 1.7; margin: 17px 0 18px; color: #526480; }
+.target { background: white; border: 1px solid #dce3ef; border-radius: 12px; padding: 18px 20px 15px; }
+.target-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+.badge { font-size: 11px; color: #31624d; background: #edf5f0; padding: 4px 8px; border-radius: 5px; white-space: nowrap; }
+.badge.missing { color: #8a5b1f; background: #fbf1df; }
+.path { margin: 11px 0 10px; color: #66758e; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+button { font: inherit; cursor: pointer; }
+.text-button { border: 0; background: transparent; color: #2856c6; padding: 4px 0; font-size: 12px; }
+.target-buttons { display: flex; gap: 20px; }
+.target-buttons #choose { color: #66758e; }
+#locations { width: 100%; margin: 3px 0 10px; padding: 7px; border: 1px solid #dce3ef; border-radius: 5px; background: #f7f9fc; color: #182b49; font: inherit; font-size: 12px; }
+button:focus-visible, summary:focus-visible { outline: 3px solid #90acf0; outline-offset: 4px; }
+button:disabled { cursor: default; opacity: .48; }
+.status { display: flex; gap: 10px; margin: 21px 0 17px; min-height: 56px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: #3463df; margin-top: 6px; }
+.status strong { font-size: 14px; font-weight: 600; }
+.status p { font-size: 12px; line-height: 1.7; color: #66758e; margin-top: 7px; }
+.status-dot.error { background: #b43838; }
+.status-dot.success { background: #307855; }
+.actions { display: flex; gap: 11px; }
+.primary, .secondary { border-radius: 8px; height: 45px; font-size: 14px; font-weight: 600; }
+.primary { background: #3463df; color: white; border: 1px solid #3463df; flex: 1; }
+.primary:hover:enabled { background: #2855ce; }
+.secondary { border: 1px solid #cfd8e7; background: transparent; color: #526480; width: 78px; }
+.secondary:hover:enabled { background: #edf1f8; }
+.open { width: 100%; margin-top: 13px; }
+.progress { height: 3px; border-radius: 3px; background: #e0e7f6; overflow: hidden; margin: -10px 0 20px; }
+.progress div { height: 100%; width: 40%; background: #3463df; animation: progress 1.5s ease-in-out infinite alternate; }
+@keyframes progress { to { transform: translateX(150%); } }
+details { margin-top: 22px; font-size: 11px; color: #66758e; }
+summary { cursor: pointer; width: fit-content; }
+dl { line-height: 1.6; padding: 4px 0; }
+dt { font-weight: 600; margin-top: 10px; }
+dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+pre { color: #526480; font: 11px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow: auto; border-top: 1px solid #dce3ef; padding-top: 10px; user-select: text; }
+#error-summary { color: #943535; background: #fff0f0; border: 1px solid #f0d4d4; border-radius: 6px; padding: 10px 12px; margin: -6px 0 16px; max-height: 80px; }
+#copy-error { display: block; margin: -4px 0 14px; }
+footer { margin-top: 23px; font-size: 10px; line-height: 1.7; color: #7a879b; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .progress div { animation: none; width: 100%; } }
+@media (max-width: 480px) { main { padding: 18px 20px; } .eyebrow { font-size: 7px; letter-spacing: .7px; margin-bottom: 8px; } .subtitle { font-size: 9px; } }

@@ -1,0 +1,98 @@
+{
+  "name": "deepseek-model-balance-installer",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Graphical installer for the community DeepSeek Harness model balance plugin",
+  "author": "DeepSeek Model Balance contributors",
+  "license": "MIT",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare:payload": "node prepare.mjs",
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac dmg --arm64 --x64 --publish never",
+    "dist:win": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.1": "11.0.1"
+  },
+  "build": {
+    "appId": "community.deepseek-model-balance.installer",
+    "productName": "DeepSeek Balance Assistant",
+    "artifactName": "Model-Balance-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "core.mjs",
+      "ui/**/*",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "payload",
+        "to": "payload"
+      },
+      {
+        "from": "../scripts/desktop-install.mjs",
+        "to": "desktop-install.mjs"
+      },
+      {
+        "from": "../scripts/desktop-discovery.mjs",
+        "to": "desktop-discovery.mjs"
+      },
+      {
+        "from": "runtime-bridge.cjs",
+        "to": "runtime-bridge.cjs"
+      },
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "../NOTICE.md",
+        "to": "NOTICE.md"
+      }
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "mac": {
+      "category": "public.app-category.utilities",
+      "identity": null,
+      "hardenedRuntime": false,
+      "icon": "assets/icon.icns"
+    },
+    "dmg": {
+      "title": "DeepSeek 余额助手：双击运行",
+      "backgroundColor": "#f7f9fc",
+      "contents": [
+        {
+          "x": 220,
+          "y": 145,
+          "type": "file",
+          "name": "双击运行安装器.app"
+        }
+      ],
+      "window": {
+        "width": 440,
+        "height": 320
+      }
+    },
+    "win": {
+      "target": "portable",
+      "signExecutable": false,
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "requestExecutionLevel": "user",
+      "splashImage": null
+    }
+  }
+}

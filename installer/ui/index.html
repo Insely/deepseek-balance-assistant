@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>DeepSeek 余额助手 · 安装器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <img class="hero-art" src="assets/cover.jpg" alt="" aria-hidden="true" width="1280" height="640">
+      <div class="hero-copy"><p class="eyebrow">DEEPSEEK HARNESS</p><h1>DeepSeek<br>余额助手</h1><p class="subtitle">每个模型，余额随行。</p></div>
+      <span class="version" id="version">…</span>
+    </header>
+    <p class="intro">选中哪个模型，就查看对应来源的余额。</p>
+    <section class="target" aria-label="安装目标">
+      <div class="target-top"><strong>DeepSeek Harness</strong><span class="badge" id="badge">检测中</span></div>
+      <p class="path" id="path">正在查找应用程序…</p>
+      <select id="locations" aria-label="发现的 Harness 安装位置" hidden></select>
+      <div class="target-buttons"><button type="button" class="text-button" id="rescan">重新扫描</button><button type="button" class="text-button" id="choose">手动选择</button></div>
+    </section>
+    <div class="status" role="status" aria-live="polite"><span class="status-dot" id="dot"></span><div><strong id="headline">正在检查安装状态</strong><p id="message">请稍候。</p></div></div>
+    <div class="progress" id="progress" hidden><div></div></div>
+    <pre id="error-summary" role="alert" hidden></pre>
+    <button type="button" id="copy-error" class="text-button" hidden>复制错误详情</button>
+    <div class="actions"><button type="button" id="install" class="primary" disabled>安装插件</button><button type="button" id="uninstall" class="secondary" disabled>卸载</button></div>
+    <button type="button" id="open" class="text-button open" hidden>打开 Harness</button>
+    <details id="details"><summary>安装信息</summary><dl><dt>当前版本</dt><dd id="installed">—</dd><dt>插件安装包保存位置</dt><dd id="storage">—</dd></dl><pre id="log" hidden></pre></details>
+    <footer>社区开源插件 · 安装后重新打开 Harness 即可使用</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

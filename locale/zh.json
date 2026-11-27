@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek 余额助手",
+    "description": "跟随当前会话选中的模型来源，自动切换账号余额和 API Key 余额。"
+  }
+}

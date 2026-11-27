@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek Balance Assistant",
+    "description": "Follows the selected model provider, showing the corresponding account or API-key balance."
+  }
+}

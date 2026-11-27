@@ -1,0 +1,45 @@
+name: 问题反馈 / Bug report
+description: 安装失败、余额读取或模型切换问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: 请先查看 docs/TROUBLESHOOTING.md。不要提交真实 API Key、Cookie、账号令牌或未经脱敏的日志。
+  - type: input
+    id: plugin-version
+    attributes:
+      label: 插件 / 安装器版本
+      placeholder: "例如 0.5.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 系统、芯片及 Harness 版本
+      placeholder: "例如 Windows 11 x64，Harness 0.2.2-rc.5"
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: 出问题的位置
+      options:
+        - 安装 / 更新 / 卸载
+        - DeepSeek 账号模型
+        - DeepSeek 官方 API 模型
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤、预期行为和实际结果
+      description: 说明从哪一步开始出现问题；可附已遮盖个人信息的截图。
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 错误详情（可选）
+      description: 安装器可点击“复制错误详情”。发送前再次检查并移除密钥、令牌及个人路径。
+      render: text

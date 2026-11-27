@@ -1,0 +1,99 @@
+{
+  "name": "@local/dsh-balance",
+  "version": "0.5.0",
+  "private": true,
+  "description": "DeepSeek 余额助手：余额跟随当前模型来源，显示账号或 API Key 的余额",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "balance",
+    "sidebar"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "api-balance.js",
+    "api-contract.js",
+    "api-service.js",
+    "runtime.js",
+    "README.en.md",
+    "NOTICE.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "docs/RELEASING.md",
+    "scripts/desktop-install.mjs",
+    "scripts/desktop-discovery.mjs",
+    "scripts/install-windows.ps1",
+    "scripts/smoke-runtime.cjs",
+    "docs/WINDOWS.md",
+    "START_HERE.md",
+    "assets/brand/cover.jpg",
+    "docs/BRANDING.md"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24",
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "watch": "node scripts/build-client.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke-client.mjs",
+    "verify": "node scripts/verify.mjs",
+    "prepack": "node scripts/build-client.mjs",
+    "desktop:check": "node scripts/desktop-install.mjs --check",
+    "desktop:install": "node scripts/desktop-install.mjs --install",
+    "desktop:uninstall": "node scripts/desktop-install.mjs --uninstall",
+    "build:brand": "node scripts/build-brand.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "~3.18.5"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "esbuild": "^0.25.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@11.25.0"
+}
