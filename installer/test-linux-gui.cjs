@@ -40,6 +40,8 @@ async function main() {
   await js('document.getElementById("install").click()')
   await until(() => js('document.getElementById("headline").textContent'), text => ['安装完成','操作未完成'].includes(text))
   assert.equal(await js('document.getElementById("headline").textContent'), '安装完成', await js('document.getElementById("log").textContent'))
+  // Completion notice precedes the asynchronous profile-state render.
+  await until(() => js('document.getElementById("installed").textContent'), value => value === 'v' + version)
   assert.equal(await js('document.getElementById("installed").textContent'), 'v' + version)
   const received = JSON.parse(await readFile(path.join(dir, 'received.json'), 'utf8'))
   assert.equal(received.runtime, runtime); assert.equal(received.support, path.join(resources, 'runtime')); assert.equal(received.tty, false)
@@ -47,6 +49,7 @@ async function main() {
   await readFile(saved)
   await js('document.getElementById("uninstall").click()')
   await until(() => js('document.getElementById("headline").textContent'), text => text === '卸载完成')
+  await until(() => js('document.getElementById("uninstall").disabled'), Boolean)
   assert.equal(await js('document.getElementById("uninstall").disabled'), true)
   console.log('PASS Linux native Electron GUI: detect, local artwork, install/uninstall buttons, exported CLI child, unpacked runtime, permanent archive, no TTY; simulated Harness only')
 }
