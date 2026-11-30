@@ -40,7 +40,7 @@ async function start() {
   ;({ findDesktop } = await import(pathToFileURL(paths).href))
   ;({ scanDesktopInstallations } = await import(pathToFileURL(path.join(path.dirname(paths), 'desktop-discovery.mjs')).href))
   payloadDirectory = app.isPackaged ? path.join(process.resourcesPath, 'payload') : path.join(__dirname, 'payload')
-  if (process.platform === 'win32') bootstrap = app.isPackaged ? path.join(process.resourcesPath, 'runtime-bridge.cjs') : path.join(__dirname, 'runtime-bridge.cjs')
+  if (['win32', 'linux'].includes(process.platform)) bootstrap = app.isPackaged ? path.join(process.resourcesPath, 'runtime-bridge.cjs') : path.join(__dirname, 'runtime-bridge.cjs')
   storage = path.join(core.dataHome(), 'plugin-installers', 'model-balance', 'artifacts')
   desktop = null // Let the first complete scan choose its highest-priority installation.
   window = new BrowserWindow({
@@ -66,13 +66,13 @@ async function start() {
     allowed(event)
     if (busy || scanning) return snapshot()
     const result = await dialog.showOpenDialog(window, {
-      title: process.platform === 'darwin' ? '选择 DeepSeek Harness.app' : '选择 DeepSeek Harness.exe',
-      properties: process.platform === 'darwin' ? ['openFile', 'openDirectory'] : ['openFile'],
-      filters: process.platform === 'win32' ? [{ name: 'Harness', extensions: ['exe'] }] : [{ name: '应用程序', extensions: ['app'] }],
+      title: process.platform === 'darwin' ? '选择 DeepSeek Harness.app' : process.platform === 'linux' ? '选择 Harness 解压后的安装目录' : '选择 DeepSeek Harness.exe',
+      properties: process.platform === 'darwin' ? ['openFile', 'openDirectory'] : process.platform === 'linux' ? ['openDirectory'] : ['openFile'],
+      filters: process.platform === 'linux' ? [] : process.platform === 'win32' ? [{ name: 'Harness', extensions: ['exe'] }] : [{ name: '应用程序', extensions: ['app'] }],
     })
     if (!result.canceled && result.filePaths[0]) {
       try { desktop = findDesktop(process.platform === 'win32' ? { executable: result.filePaths[0] } : { directory: result.filePaths[0] }) }
-      catch { throw new Error('没有找到有效的 Harness 安装。请选择官方 DeepSeek Harness 应用程序。') }
+      catch { throw new Error('没有找到有效的 Harness 安装。请选择带有完整运行时的 Harness 应用或解压目录。') }
     }
     return snapshot()
   })
@@ -105,6 +105,7 @@ async function start() {
   ipcMain.handle('balance:open', async event => {
     allowed(event)
     if (busy || !desktop) return
+    if (process.platform === 'linux') { await core.openLinuxDesktop(desktop); return }
     const error = await shell.openPath(process.platform === 'darwin' ? desktop.root : desktop.executable)
     if (error) throw new Error('无法打开 Harness，请手动启动。')
   })

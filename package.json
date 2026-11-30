@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-balance",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "DeepSeek 余额助手：余额跟随当前模型来源，显示账号或 API Key 的余额",
   "keywords": [
@@ -44,7 +44,10 @@
     "docs/WINDOWS.md",
     "START_HERE.md",
     "assets/brand/cover.jpg",
-    "docs/BRANDING.md"
+    "docs/BRANDING.md",
+    "scripts/linux-discovery.mjs",
+    "docs/LINUX.md",
+    "assets/brand/readme-cover-transparent.png"
   ],
   "engines": {
     "node": "^22.19.0 || >=24",

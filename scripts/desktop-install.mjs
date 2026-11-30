@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync, realpathSync } from 'node:fs'
 import { homedir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -17,28 +17,34 @@ export function installationCandidates({ platform = process.platform, env = proc
     return [...new Set(parents.flatMap(parent => ['DeepSeek Harness', 'DeepSeek', 'deepseek-harness'].map(name => p.join(parent, name))))]
   }
   if (platform === 'darwin') return ['/Applications/DeepSeek Harness.app', p.join(home, 'Applications', 'DeepSeek Harness.app')]
+  if (platform === 'linux') return ['/opt/deepseek-harness', '/opt/DeepSeek Harness', '/usr/lib/deepseek-harness', '/usr/lib/deepseek', p.join(home, '.local/share/deepseek-harness'), p.join(home, 'Applications/deepseek-harness'), p.join(home, 'Applications/squashfs-root')]
   return []
 }
 
-export function findDesktop({ platform = process.platform, directory, executable, env = process.env, home = homedir(), exists = existsSync, list = readdirSync } = {}) {
+export function findDesktop({ platform = process.platform, directory, executable, env = process.env, home = homedir(), exists = existsSync, list = readdirSync, real = realpathSync } = {}) {
   const p = platform === 'win32' ? path.win32 : path.posix
+  if (platform === 'linux') {
+    try { if (executable) executable = real(executable); else if (directory) directory = real(directory) } catch { /* fixture or stale path; validation follows */ }
+    if (executable?.endsWith('.AppImage')) throw new Error('Please extract the Harness AppImage first, then select its squashfs-root directory. Do not select the balance installer itself.')
+  }
   const roots = executable
     ? [platform === 'darwin' ? p.resolve(p.dirname(executable), '..', '..') : p.dirname(p.resolve(executable))]
     : installationCandidates({ platform, directory, env, home })
   for (const root of roots) {
     const resources = platform === 'darwin' ? p.join(root, 'Contents', 'Resources') : p.join(root, 'resources')
-    if (!exists(p.join(resources, 'app.asar'))) continue
-    let exe = executable ? p.resolve(executable) : platform === 'darwin' ? p.join(root, 'Contents', 'MacOS', 'DeepSeek Harness') : p.join(root, 'DeepSeek Harness.exe')
+    const archive = exists(p.join(resources, 'app.asar')) ? 'app.asar' : platform === 'linux' && exists(p.join(resources, 'app', 'dsh', 'package.json')) ? 'app' : null
+    if (!archive) continue
+    let exe = executable ? p.resolve(executable) : platform === 'darwin' ? p.join(root, 'Contents', 'MacOS', 'DeepSeek Harness') : p.join(root, platform === 'linux' ? 'deepseek-harness' : 'DeepSeek Harness.exe')
     if (!exists(exe)) {
       let names
-      try { names = list(platform === 'win32' ? root : p.join(root, 'Contents', 'MacOS')) } catch { continue }
-      const candidates = names.filter(name => platform === 'win32' ? /^deepseek.*\.exe$/i.test(name) : /^deepseek/i.test(name))
+      try { names = list(platform === 'darwin' ? p.join(root, 'Contents', 'MacOS') : root) } catch { continue }
+      const candidates = names.filter(name => platform === 'win32' ? /^deepseek.*\.exe$/i.test(name) : platform === 'linux' ? /^(?:deepseek(?:[-_ ]harness)?|DeepSeek Harness|AppRun)$/i.test(name) : /^deepseek/i.test(name))
       if (candidates.length !== 1) continue
-      exe = platform === 'win32' ? p.join(root, candidates[0]) : p.join(root, 'Contents', 'MacOS', candidates[0])
+      exe = platform === 'darwin' ? p.join(root, 'Contents', 'MacOS', candidates[0]) : p.join(root, candidates[0])
     }
-    if (exists(exe)) return { root, executable: exe, resources, cli: p.join(resources, 'app.asar', 'dsh', 'node_modules', '@deepseek-ai', 'dsh-desktop-host', 'lib', 'cli.js') }
+    if (exists(exe)) return { root, executable: exe, resources, runtime: p.join(resources, archive, 'dsh'), cli: p.join(resources, archive, 'dsh', 'node_modules', '@deepseek-ai', 'dsh-desktop-host', 'lib', 'cli.js') }
   }
-  throw new Error('Official Harness Desktop not found. Use --harness-dir with its installation folder (or --harness-exe with the Windows executable).')
+  throw new Error('Official Harness Desktop not found. Use --harness-dir with its installation folder (or --harness-exe with the executable).')
 }
 
 /** Invoke Electron directly: no shell/.cmd expansion of %, !, &, spaces or Unicode. */
@@ -53,7 +59,9 @@ export function commandPlan(desktop, { action = 'install', profile = 'desktop', 
     else if (action === 'uninstall') args.push('remove', PACKAGE_NAME)
     else throw new Error('Unknown action')
   }
-  return { command: desktop.executable, args, options: { cwd: root, shell: false, windowsHide: true, stdio: 'inherit', env: { ...env, ELECTRON_RUN_AS_NODE: '1', DSH_RUNTIME_ROOT: p.join(desktop.resources, 'app.asar', 'dsh') } } }
+  const childEnv = { ...env }
+  if (platform === 'linux') for (const name of ['APPIMAGE', 'APPDIR', 'OWD']) delete childEnv[name]
+  return { command: desktop.executable, args, options: { cwd: root, shell: false, windowsHide: true, stdio: 'inherit', env: { ...childEnv, ELECTRON_RUN_AS_NODE: '1', DSH_RUNTIME_ROOT: desktop.runtime || p.join(desktop.resources, 'app.asar', 'dsh') } } }
 }
 
 export function parseArguments(args) {
@@ -82,7 +90,7 @@ export async function main(args = process.argv.slice(2)) {
     console.log('node scripts/desktop-install.mjs [--install|--uninstall|--runtime-test] [--check] [--harness-dir PATH|--harness-exe PATH] [--profile desktop]')
     return 0
   }
-  if (!['win32', 'darwin'].includes(process.platform)) throw new Error('This installer targets official Windows/macOS Desktop. Use its bundled dsh CLI for other layouts.')
+  if (!['win32', 'darwin', 'linux'].includes(process.platform)) throw new Error('This installer targets Windows/macOS/Linux Desktop. Use its bundled dsh CLI for other layouts.')
   const desktop = options.directory || options.executable ? findDesktop(options) : (await (await import('./desktop-discovery.mjs')).scanDesktopInstallations())[0]
   if (!desktop) throw new Error('Harness not found automatically. Open Harness once, then retry, or use --harness-dir.')
   const plan = commandPlan(desktop, options)

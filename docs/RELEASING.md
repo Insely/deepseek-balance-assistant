@@ -1,6 +1,6 @@
 # 发布清单
 
-首次创建仓库及上传步骤见 [START_HERE.md](../START_HERE.md)。当前发布说明模板见 [RELEASE_0.5.0.md](RELEASE_0.5.0.md)。
+首次创建仓库及上传步骤见 [START_HERE.md](../START_HERE.md)。当前发布说明模板见 [RELEASE_0.6.0.md](RELEASE_0.6.0.md)。
 
 ## 仓库准备
 
@@ -23,7 +23,7 @@ npm pack --dry-run --ignore-scripts
 
 在目标 Harness 检查账号/API 来源切换、手动刷新、凭据变更、失败后的余额清除、配置页和插件禁用/启用。安装流程在隔离 profile 验证，避免覆盖日常配置。需要时使用 `scripts/smoke-runtime.cjs`，该脚本采用模拟凭据和响应。
 
-记录目标系统、芯片和 Harness 版本。0.5.0 的验证范围见 [VALIDATION.md](VALIDATION.md)。本地测试、交叉构建、用户反馈和目标系统实测应分别记录。仓库创建后检查远程 Actions，不把已准备的工作流当作成功运行。
+记录目标系统、芯片和 Harness 版本。0.6.0 的验证范围见 [VALIDATION.md](VALIDATION.md)。本地测试、交叉构建、用户反馈和目标系统实测应分别记录。仓库创建后检查远程 Actions，不把已准备的工作流当作成功运行。
 
 ## 兼容性边界
 

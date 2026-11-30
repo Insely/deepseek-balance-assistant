@@ -4,6 +4,7 @@ import { homedir } from 'node:os'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
+import { linuxLocations } from './linux-discovery.mjs'
 import { findDesktop, installationCandidates } from './desktop-install.mjs'
 
 const execute = promisify(execFile)
@@ -104,16 +105,17 @@ export async function searchFolders(roots, { platform = process.platform, list =
       const full = p.join(folder, child.name)
       if (child.isDirectory()) {
         if (platform === 'darwin' && child.name.endsWith('.app')) { if (BRAND.test(child.name)) found.push({ directory: full, source: 'scan' }); continue }
-        if (platform === 'win32' && BRAND.test(child.name)) found.push({ directory: full, source: 'scan' })
+        if ((platform === 'win32' || platform === 'linux') && (BRAND.test(child.name) || platform === 'linux' && child.name === 'squashfs-root')) found.push({ directory: full, source: 'scan' })
         if (depth < maxDepth && !/^(?:node_modules|Windows|Library|AppData|System Volume Information|\$Recycle\.Bin)$/i.test(child.name)) queue.push({ folder: full, depth: depth + 1 })
-      } else if (platform === 'win32' && child.isFile() && /^deepseek.*\.exe$/i.test(child.name)) found.push({ executable: full, source: 'scan' })
+      } else if (platform === 'linux' && child.isFile() && /^(?:deepseek(?:[-_ ]harness)?|DeepSeek Harness|AppRun)$/i.test(child.name)) found.push({ executable: full, source: 'scan' })
+      else if (platform === 'win32' && child.isFile() && /^deepseek.*\.exe$/i.test(child.name)) found.push({ executable: full, source: 'scan' })
     }
   }
   return found
 }
 
-export async function scanDesktopInstallations({ platform = process.platform, env = process.env, home = homedir(), run = execute, exists = existsSync, list = readdir, locate = findDesktop } = {}) {
-  if (!['darwin', 'win32'].includes(platform)) return []
+export async function scanDesktopInstallations({ platform = process.platform, env = process.env, home = homedir(), run = execute, exists = existsSync, list = readdir, locate = findDesktop, linux = linuxLocations } = {}) {
+  if (!['darwin', 'win32', 'linux'].includes(platform)) return []
   const p = platform === 'win32' ? path.win32 : path.posix
   const candidates = []
   const { DSH_DESKTOP_DIR: configuredDirectory, ...defaultEnv } = env
@@ -125,6 +127,9 @@ export async function scanDesktopInstallations({ platform = process.platform, en
     try { lookup = parseWindowsLookup((await run(plan.command, plan.args, plan.options)).stdout) } catch {}
     for (const item of lookup.items) { const normalized = normalizeWindowsLocation(item.path); if (normalized) candidates.push({ ...normalized, source: item.source }) }
     searchRoots = [env.LOCALAPPDATA && p.join(env.LOCALAPPDATA, 'Programs'), env.ProgramFiles, env['ProgramFiles(x86)'], p.join(home, 'Desktop'), p.join(home, 'Downloads'), ...lookup.drives.flatMap(drive => [drive, ...['Apps', 'Programs', 'Tools', 'Software', 'Applications', '软件'].map(folder => p.join(drive, folder))])].filter(Boolean)
+  } else if (platform === 'linux') {
+    candidates.push(...await linux({ env, home, list }))
+    searchRoots = ['/opt', p.join(home, 'Applications'), p.join(home, 'Downloads'), p.join(home, '.local/share')]
   } else {
     try {
       const result = await run('/usr/bin/mdfind', ['-0', 'kMDItemCFBundleIdentifier == "com.deepseek.dsh" || kMDItemFSName == "*DeepSeek*.app"cd'], { shell: false, encoding: 'utf8', timeout: 6000, maxBuffer: 1024 * 1024 })

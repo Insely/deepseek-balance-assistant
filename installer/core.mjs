@@ -8,6 +8,24 @@ import { StringDecoder } from 'node:string_decoder'
 export const PACKAGE_NAME = '@local/dsh-balance'
 export const MAX_LOG = 48 * 1024
 
+/** An installer AppImage must not identify its child as that same AppImage. */
+export function desktopEnvironment(env = process.env, platform = process.platform) {
+  const result = { ...env }
+  if (platform === 'linux') for (const name of ['APPIMAGE', 'APPDIR', 'OWD']) delete result[name]
+  return result
+}
+
+/** Linux xdg-open does not reliably execute an application binary. */
+export function openLinuxDesktop(desktop, env = process.env, spawnProcess = spawn) {
+  const clean = desktopEnvironment(env, 'linux')
+  delete clean.ELECTRON_RUN_AS_NODE
+  return new Promise((resolve, reject) => {
+    const child = spawnProcess(desktop.executable, [], { shell: false, detached: true, stdio: 'ignore', env: clean })
+    child.once('error', () => reject(new Error('无法启动 Harness，请检查可执行权限并手动启动。')))
+    child.once('spawn', () => { child.unref(); resolve() })
+  })
+}
+
 export function dataHome(env = process.env, home = homedir()) {
   return env.DSH_HOME || path.join(home, '.dsh')
 }
@@ -79,7 +97,7 @@ export function installationPlan(desktop, { action, archive, reference, storeDir
     args,
     options: {
       cwd, shell: false, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
-      env: { ...env, ELECTRON_RUN_AS_NODE: '1', ...(bootstrap && platform === 'win32' ? { ELECTRON_NO_ATTACH_CONSOLE: '1' } : {}), DSH_RUNTIME_ROOT: p.join(desktop.resources, 'app.asar', 'dsh') },
+      env: { ...desktopEnvironment(env, platform), ELECTRON_RUN_AS_NODE: '1', ...(bootstrap && platform === 'win32' ? { ELECTRON_NO_ATTACH_CONSOLE: '1' } : {}), DSH_RUNTIME_ROOT: desktop.runtime || p.join(desktop.resources, 'app.asar', 'dsh') },
     },
   }
 }

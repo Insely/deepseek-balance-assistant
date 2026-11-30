@@ -28,3 +28,14 @@ jobs:
         shell: pwsh
         run: ./scripts/test-windows-installer.ps1
       - run: npm pack --dry-run --ignore-scripts
+      - name: Prepare Linux native GUI acceptance
+        if: runner.os == 'Linux' && matrix.node == 24
+        working-directory: installer
+        run: |
+          npm ci --ignore-scripts
+          node node_modules/electron/install.js
+          npm run prepare:payload
+      - name: Linux native Electron acceptance (simulated Harness)
+        if: runner.os == 'Linux' && matrix.node == 24
+        working-directory: installer
+        run: xvfb-run -a node node_modules/electron/cli.js test-linux-gui.cjs --no-sandbox

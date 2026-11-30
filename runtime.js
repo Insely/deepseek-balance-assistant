@@ -6,7 +6,7 @@ export function runtimeAnchors({ platform = process.platform, resourcesPath = pr
   const { dirname, isAbsolute, join } = platform === 'win32' ? path.win32 : path.posix
   const anchors = []
   if (runtimeRoot) anchors.push(join(runtimeRoot, 'package.json'))
-  if (resourcesPath) anchors.push(join(resourcesPath, 'app.asar', 'dsh', 'package.json'))
+  if (resourcesPath) { anchors.push(join(resourcesPath, 'app.asar', 'dsh', 'package.json')); anchors.push(join(resourcesPath, 'app', 'dsh', 'package.json')) }
   if (entryPoint && isAbsolute(entryPoint)) anchors.push(entryPoint)
   if (execPath) {
     anchors.push(join(dirname(execPath), '..', 'Resources', 'app.asar', 'dsh', 'package.json'))

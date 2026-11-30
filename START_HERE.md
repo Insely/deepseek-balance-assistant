@@ -1,12 +1,12 @@
 # 创建 GitHub 仓库与首次发布
 
-当前版本：**0.5.0**。本目录包含插件、图形安装器、测试、素材和 GitHub Actions 配置。
+当前开发版本：**0.6.0（Linux 试用版）**。Windows / Mac 已有发布版为 0.5.0。本目录包含插件、图形安装器、测试、素材和 GitHub Actions 配置。
 
 普通用户请使用 [README 中的图形安装方式](README.md)。下面面向仓库维护者。
 
 ## 1. 使用干净的源码压缩包
 
-解压 `deepseek-model-balance-0.5.0-github.zip`，进入其中的源码目录。该压缩包不包含 `.git`、开发依赖、个人配置或安装器二进制文件。
+解压 `deepseek-model-balance-0.6.0-github.zip`，进入其中的源码目录。该压缩包不包含 `.git`、开发依赖、个人配置或安装器二进制文件。
 
 请在新解压目录初始化仓库。原开发目录可能保留上游 Git 远程，不应直接向该远程推送。
 
@@ -41,19 +41,21 @@ git push -u origin main
 
 **Build graphical installers** 支持手动运行，也会在推送 `v*` 标签时构建。它上传工作流产物，不会自动创建或公开 GitHub Release。Action 引用已固定到核对过的版本提交。
 
-## 4. 创建 0.5.0 Release
+## 4. 创建 0.6.0 Linux 试用版 Release
 
-创建指向已验证提交的 `v0.5.0` 标签和 Release。标题可用：
+创建指向已验证提交的 `v0.6.0` 标签和 Release。标题可用：
 
-> DeepSeek 余额助手 v0.5.0
+> DeepSeek 余额助手 v0.6.0 · Linux 试用版
 
-正文可直接使用 [发布说明](docs/RELEASE_0.5.0.md)。把以下文件作为 Release 附件上传：
+正文可直接使用 [发布说明](docs/RELEASE_0.6.0.md)。把以下文件作为 Release 附件上传：
 
-- `Model-Balance-0.5.0-win-x64.exe`
-- `Model-Balance-0.5.0-mac-arm64.dmg`
-- `Model-Balance-0.5.0-mac-x64.dmg`
-- `deepseek-model-balance-0.5.0-github.zip`
+- `Model-Balance-0.6.0-linux-x64.AppImage`
+- `Model-Balance-0.6.0-linux-x64.tar.gz`
+- `local-dsh-balance-0.6.0.tgz`
+- `deepseek-model-balance-0.6.0-github.zip`
 - `SHA256SUMS.txt`
+
+Windows / Mac 用户仍可从 v0.5.0 下载对应安装器。本次发布的 Linux 适配边界见 docs/LINUX.md。
 
 安装器文件较大，应放在 Releases，**不要放进源码仓库或普通 Git 提交**。源码仓库无需配置 Git LFS。
 

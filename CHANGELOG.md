@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — 2026-11-30
+
+- Add experimental Linux x86_64 AppImage and tar.gz installer targets for compatible Harness Desktop runtimes. Upstream currently ships only Mac/Windows desktop targets.
+- Discover Linux installs through XDG desktop entries, PATH links, read-only proc executable links and bounded folder scanning; support extracted AppRun and resources/app/dsh layouts.
+- Use the exported GUI CLI bridge on Linux, reuse existing profile stores, and isolate installer AppImage environment variables from Harness children.
+- Launch Harness directly on Linux and allow selecting its extracted installation directory.
+- Add Linux regression tests, native Electron GUI acceptance against an isolated simulated Harness, CI steps and a Linux usage guide. Real community distributions require separate end-to-end validation.
+
 ## 0.5.0 — 2026-11-27
 
 - Introduce coordinated whale-maid artwork inspired by the maintainer’s reference: project cover, plugin avatar and installer header.

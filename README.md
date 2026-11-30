@@ -8,13 +8,14 @@
 
 ## 安装
 
-在本仓库右侧 **Releases** 下载对应的 **0.5.0** 安装包。普通用户无需安装 Node.js 或运行命令。
+在本仓库右侧 **Releases** 下载对应平台安装包。Windows / Mac 当前使用 **0.5.0**；新增 **0.6.0 Linux x86_64 试用版**，使用前请阅读 [Linux 说明](docs/LINUX.md)。图形安装器无需另外安装 Node.js。
 
 | 系统 | 下载文件 |
 | --- | --- |
 | Windows x64 | `Model-Balance-0.5.0-win-x64.exe` |
 | Mac · Apple Silicon（M 系列） | `Model-Balance-0.5.0-mac-arm64.dmg` |
 | Mac · Intel | `Model-Balance-0.5.0-mac-x64.dmg` |
+| Linux x86_64 · 试用版 | `Model-Balance-0.6.0-linux-x64.AppImage` 或 `.tar.gz` |
 
 1. 安装并打开一次 DeepSeek Harness，完成初始化，然后从应用菜单彻底退出。
 2. Windows 双击 EXE；Mac 打开 DMG，再双击里面的「双击运行安装器」，无需拖放。
@@ -66,7 +67,7 @@ API 模式请将 `apiKeyEnv` 设置为模型使用的同一凭据引用；不要
 - Harness 声明范围：`>=0.2.2-rc.5 <0.3.0-0`；`0.3` 系列尚未声明支持。
 - Mac Apple Silicon：已在 Harness Desktop `0.2.2-rc.5` 验证，0.5.0 安装器已完成安装、卸载和错误详情复制测试。
 - Windows x64：用户确认 0.4.4 在升级 Harness 后可用；0.5.0 已重新构建，尚未在本次开发环境进行 Windows 实机验收。
-- Intel Mac：已构建并校验 DMG，尚未完成实机界面验收。Linux / Web 未完成端到端验证。
+- Intel Mac：已构建并校验 DMG，尚未完成实机界面验收。Linux 新增兼容桌面运行时的安装适配，真实 Harness 余额端到端验证仍待完成；Web 同样待验收。
 
 插件依赖 Harness 内部接口，声明范围不代表每个版本均已测试。模型升级通常不要求同步更新插件；Harness 接口变化时可能需要适配。详见 [验证记录](docs/VALIDATION.md)。
 
@@ -98,6 +99,7 @@ node scripts/desktop-install.mjs --install
 
 - [图形安装器构建](installer/README.md)
 - [Windows 源码安装](docs/WINDOWS.md)
+- [Linux 安装与适配范围](docs/LINUX.md)
 - [问题排查](docs/TROUBLESHOOTING.md)
 - [创建仓库与首次发布](START_HERE.md)
 - [发布清单](docs/RELEASING.md)

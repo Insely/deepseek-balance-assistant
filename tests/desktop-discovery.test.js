@@ -109,14 +109,14 @@ it('bounds directory traversal, skips symlinks and tolerates denied folders', as
 })
 
 it('does not inspect the system on unsupported platforms', async () => {
-  expect(await scanDesktopInstallations({ platform: 'linux', run: () => { throw new Error('must not call') } })).toEqual([])
+  expect(await scanDesktopInstallations({ platform: 'freebsd', run: () => { throw new Error('must not call') } })).toEqual([])
 })
 
-it.skipIf(!['darwin', 'win32'].includes(process.platform))('starts automatic CLI preflight without a circular async-import deadlock', async () => {
+it.skipIf(!['darwin', 'win32', 'linux'].includes(process.platform))('starts automatic CLI preflight without a circular async-import deadlock', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'discovery cli 中文 & '))
   try {
     const resources = process.platform === 'darwin' ? path.join(root, 'Contents', 'Resources') : path.join(root, 'resources')
-    const executable = process.platform === 'darwin' ? path.join(root, 'Contents', 'MacOS', 'DeepSeek Harness') : path.join(root, 'DeepSeek Harness.exe')
+    const executable = process.platform === 'darwin' ? path.join(root, 'Contents', 'MacOS', 'DeepSeek Harness') : path.join(root, process.platform === 'linux' ? 'deepseek-harness' : 'DeepSeek Harness.exe')
     const launcher = path.join(resources, 'runtime', 'cli', 'bin', process.platform === 'win32' ? 'dsh.cmd' : 'dsh')
     for (const file of [path.join(resources, 'app.asar'), executable, launcher]) { await mkdir(path.dirname(file), { recursive: true }); await writeFile(file, '') }
     const result = await promisify(execFile)(process.execPath, [fileURLToPath(new URL('../scripts/desktop-install.mjs', import.meta.url)), '--check'], { env: { ...process.env, DSH_DESKTOP_DIR: root }, timeout: 20000 })

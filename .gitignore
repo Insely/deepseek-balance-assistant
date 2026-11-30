@@ -18,3 +18,5 @@ installer/payload/
 work/
 artifacts/
 SOURCE_MANIFEST.sha256
+*.AppImage
+*.tar.gz

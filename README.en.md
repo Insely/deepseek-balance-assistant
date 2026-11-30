@@ -8,13 +8,14 @@
 
 ## Install
 
-Download the **0.5.0** installer from this repository's **Releases** page:
+Download installers from **Releases**. Windows/Mac currently use **0.5.0**; **0.6.0** adds an experimental Linux x86_64 installer. Read the [Linux guide](docs/LINUX.md) first.
 
 | Platform | Asset |
 | --- | --- |
 | Windows x64 | `Model-Balance-0.5.0-win-x64.exe` |
 | Mac · Apple Silicon | `Model-Balance-0.5.0-mac-arm64.dmg` |
 | Mac · Intel | `Model-Balance-0.5.0-mac-x64.dmg` |
+| Linux x86_64 · experimental | `Model-Balance-0.6.0-linux-x64.AppImage` or `.tar.gz` |
 
 1. Launch official DeepSeek Harness once to initialize it, then fully quit the app.
 2. Open the EXE, or open the DMG and double-click the app named `双击运行安装器`. No drag-and-drop step is needed.
@@ -64,7 +65,7 @@ Declared Harness range: `>=0.2.2-rc.5 <0.3.0-0`. The `0.3` series is not declare
 
 - Apple Silicon Mac: verified with Harness Desktop `0.2.2-rc.5`; 0.5.0 GUI scan, install, uninstall and error-copy acceptance passed.
 - Windows x64: the user confirmed 0.4.4 works after a Harness upgrade. The 0.5.0 package is rebuilt but has not been executed on Windows in this development environment.
-- Intel Mac: DMG built and checked; native UI acceptance remains pending. Linux/Web are not end-to-end verified.
+- Intel Mac: DMG built and checked; native UI acceptance remains pending. Linux installation support targets compatible community/self-built Desktop runtimes; real Harness balance end-to-end verification remains pending. Web is also unverified.
 
 This plugin uses internal Harness interfaces. A declared range does not certify every version; interface changes may require adaptation. See [validation status](docs/VALIDATION.md).
 
@@ -92,7 +93,7 @@ node scripts/desktop-install.mjs --install
 
 Append `--harness-dir "path to Harness"` for a custom location. Keep the source directory and dependencies for linked installations. GUI installations are independent of the source folder. Uninstall through the GUI or `node scripts/desktop-install.mjs --uninstall`.
 
-See [installer builds](installer/README.md), [Windows guide](docs/WINDOWS.md), [repository setup](START_HERE.md), [release checklist](docs/RELEASING.md), and [artwork/prompts](docs/BRANDING.md).
+See [installer builds](installer/README.md), [Windows guide](docs/WINDOWS.md), [Linux guide](docs/LINUX.md), [repository setup](START_HERE.md), [release checklist](docs/RELEASING.md), and [artwork/prompts](docs/BRANDING.md).
 
 ## Attribution and license
 

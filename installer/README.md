@@ -6,6 +6,10 @@
 0.5.0 使用统一的鲸鱼女仆封面和头像。图片均随包保存，安装界面不会加载远程图片。
 素材原稿、缩略图和提示词见 [品牌素材说明](../docs/BRANDING.md)。
 
+## Linux 试用版
+
+0.6.0 提供 Linux x86_64 AppImage 和 tar.gz。目标为具备完整兼容 Desktop 运行时的自建/社区发行版；不包含 Harness 本体，也不将纯 dsh CLI 当作 Desktop。参见 [Linux 安装说明](../docs/LINUX.md)。运行 `npm run dist:linux` 构建。
+
 ## 用户安装
 
 1. 先安装官方 DeepSeek Harness，至少打开一次完成初始化，再从菜单彻底退出。

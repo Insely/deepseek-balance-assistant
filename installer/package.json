@@ -1,6 +1,6 @@
 {
   "name": "deepseek-model-balance-installer",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Graphical installer for the community DeepSeek Harness model balance plugin",
   "author": "DeepSeek Model Balance contributors",
@@ -10,7 +10,8 @@
     "prepare:payload": "node prepare.mjs",
     "start": "electron .",
     "dist:mac": "electron-builder --mac dmg --arm64 --x64 --publish never",
-    "dist:win": "electron-builder --win portable --x64 --publish never"
+    "dist:win": "electron-builder --win portable --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage tar.gz --x64 --publish never"
   },
   "devDependencies": {
     "electron": "45.5.0",
@@ -59,6 +60,10 @@
       {
         "from": "../NOTICE.md",
         "to": "NOTICE.md"
+      },
+      {
+        "from": "../scripts/linux-discovery.mjs",
+        "to": "linux-discovery.mjs"
       }
     ],
     "asar": true,
@@ -93,6 +98,22 @@
     "portable": {
       "requestExecutionLevel": "user",
       "splashImage": null
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ],
+      "executableName": "deepseek-balance-installer",
+      "category": "Utility",
+      "icon": "assets/icon.png",
+      "synopsis": "Selected-model DeepSeek balance plugin installer",
+      "desktop": {
+        "entry": {
+          "Name": "DeepSeek Balance Assistant",
+          "Comment": "Install the community Harness balance plugin"
+        }
+      }
     }
   }
 }
