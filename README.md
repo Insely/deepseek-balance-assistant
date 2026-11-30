@@ -15,7 +15,7 @@
 | Windows x64 | `Model-Balance-0.5.0-win-x64.exe` |
 | Mac · Apple Silicon（M 系列） | `Model-Balance-0.5.0-mac-arm64.dmg` |
 | Mac · Intel | `Model-Balance-0.5.0-mac-x64.dmg` |
-| Linux x86_64 · 试用版 | `Model-Balance-0.6.0-linux-x86_64.AppImage` 或 `.tar.gz` |
+| Linux x86_64 · 试用版 | `Model-Balance-0.6.0-linux-x86_64.AppImage` / `Model-Balance-0.6.0-linux-x64.tar.gz` |
 
 1. 安装并打开一次 DeepSeek Harness，完成初始化，然后从应用菜单彻底退出。
 2. Windows 双击 EXE；Mac 打开 DMG，再双击里面的「双击运行安装器」，无需拖放。

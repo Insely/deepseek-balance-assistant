@@ -13,6 +13,6 @@ AppImage 先执行 `chmod +x`；没有 FUSE 时可用 tar.gz 解压版。安装�
 
 Harness 范围保持 `>=0.2.2-rc.5 <0.3.0-0`，没有放宽版本检查。已有 Windows / Mac 用户可继续使用 v0.5.0 发布附件。
 
-Linux 路径、快捷方式、符号链接、解包资源布局和安装环境已有回归测试；图形测试使用隔离的模拟 Harness，真实社区发行版的余额读取与切换仍需实机验证。详细限制与安装步骤见 `docs/LINUX.md`；验收状态见 `docs/VALIDATION.md`。
+148 项本地测试通过；Linux Node 22/24、Windows Node 22/24 CI 回归及 Linux 原生 Electron 安装/卸载验收通过。图形测试使用隔离的模拟 Harness，真实社区发行版的余额读取与切换仍需实机验证。详细限制与安装步骤见 `docs/LINUX.md`；验收状态见 `docs/VALIDATION.md`。
 
 本发布附件不进行开发者签名。校验值见 `SHA256SUMS.txt`。
