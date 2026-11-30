@@ -2,7 +2,7 @@
 
 新增 Linux x86_64 图形安装器：
 
-- `Model-Balance-0.6.0-linux-x64.AppImage`
+- `Model-Balance-0.6.0-linux-x86_64.AppImage`
 - `Model-Balance-0.6.0-linux-x64.tar.gz`
 - `local-dsh-balance-0.6.0.tgz`：插件归档，供适配的 dsh 插件管理器使用。
 - `deepseek-model-balance-0.6.0-github.zip`：完整源码。

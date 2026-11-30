@@ -113,7 +113,10 @@
           "Name": "DeepSeek Balance Assistant",
           "Comment": "Install the community Harness balance plugin"
         }
-      }
+      },
+      "syncDesktopName": true
     }
-  }
+  },
+  "desktopName": "deepseek-balance-installer.desktop",
+  "homepage": "https://github.com/Insely/deepseek-balance-assistant"
 }

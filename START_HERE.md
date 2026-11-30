@@ -49,7 +49,7 @@ git push -u origin main
 
 正文可直接使用 [发布说明](docs/RELEASE_0.6.0.md)。把以下文件作为 Release 附件上传：
 
-- `Model-Balance-0.6.0-linux-x64.AppImage`
+- `Model-Balance-0.6.0-linux-x86_64.AppImage`
 - `Model-Balance-0.6.0-linux-x64.tar.gz`
 - `local-dsh-balance-0.6.0.tgz`
 - `deepseek-model-balance-0.6.0-github.zip`

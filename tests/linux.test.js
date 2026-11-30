@@ -9,6 +9,7 @@ import { scanDesktopInstallations, searchFolders } from '../scripts/desktop-disc
 import { installationPlan, runPlan, desktopEnvironment, openLinuxDesktop } from '../installer/core.mjs'
 import { runtimeAnchors } from '../runtime.js'
 
+const linuxFilesystem = process.platform === 'win32' ? it.skip : it
 const temporary = []
 afterEach(async () => { await Promise.all(temporary.splice(0).map(dir => rm(dir, { recursive: true, force: true }))) })
 const entry = exec => `[Desktop Entry]\nType=Application\nName=DeepSeek Harness\nExec=${exec}\n`
@@ -66,7 +67,7 @@ async function fixture(layout = 'app.asar') {
   return { folder, resources, executable, runtime }
 }
 
-it.each(['app.asar', 'app'])('validates Linux %s layouts and uses the matching runtime', async layout => {
+linuxFilesystem.each(['app.asar', 'app'])('validates Linux %s layouts and uses the matching runtime', async layout => {
   const f = await fixture(layout), desktop = findDesktop({ platform: 'linux', directory: f.folder })
   expect(desktop).toMatchObject({ root: f.folder, executable: f.executable, runtime: f.runtime })
   expect(desktop.cli).toContain(path.join(layout, 'dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/cli.js'))
@@ -77,19 +78,19 @@ it.each(['app.asar', 'app'])('validates Linux %s layouts and uses the matching r
   expect(gui.options.env.ELECTRON_NO_ATTACH_CONSOLE).toBeUndefined()
 })
 
-it('resolves /usr/bin-style symlinks to the actual packaged application', async () => {
+linuxFilesystem('resolves /usr/bin-style symlinks to the actual packaged application', async () => {
   const f = await fixture(), bin = path.join(f.folder, 'bin')
   await mkdir(bin); const link = path.join(bin, 'deepseek-harness'); await symlink(f.executable, link)
   expect(findDesktop({ platform: 'linux', executable: link }).root).toBe(f.folder)
 })
 
-it('finds AppRun-only extracted layouts and explains direct AppImage selection', async () => {
+linuxFilesystem('finds AppRun-only extracted layouts and explains direct AppImage selection', async () => {
   const f = await fixture(); await rm(f.executable); await writeFile(path.join(f.folder, 'AppRun'), '', { mode: 0o755 })
   expect(findDesktop({ platform: 'linux', directory: f.folder }).executable).toBe(path.join(f.folder, 'AppRun'))
   expect(() => findDesktop({ platform: 'linux', executable: '/tmp/DeepSeek.AppImage' })).toThrow('extract')
 })
 
-it('discovers a custom Linux install and deduplicates running and launcher references', async () => {
+linuxFilesystem('discovers a custom Linux install and deduplicates running and launcher references', async () => {
   const f = await fixture()
   const found = await scanDesktopInstallations({ platform: 'linux', env: {}, home: '/home/test', list: async () => [], linux: async () => [{ executable: f.executable, source: 'running' }, { directory: f.folder, source: 'desktop-entry' }] })
   expect(found).toHaveLength(1)

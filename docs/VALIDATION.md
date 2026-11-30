@@ -3,7 +3,7 @@
 ## Linux adaptation — 2026-11-30
 
 - 148 automated tests pass locally on macOS, with one Windows-only test skipped. Includes Linux XDG/proc discovery, quoted launcher paths, PATH symlinks, AppRun, packed/unpacked runtime layouts and installer AppImage environment isolation.
-- Linux x86_64 AppImage/tar.gz packaging is configured. An Xvfb-based native Electron test uses an isolated simulated Harness to check real window/buttons, child execution, exported CLI, permanent archive and uninstall. Target-host execution status will be recorded after CI.
+- Linux x86_64 AppImage/tar.gz packaging is configured. An Xvfb-based native Electron test uses an isolated simulated Harness to check real window/buttons, child execution, exported CLI, permanent archive and uninstall. Linux Node.js 22/24 CI passed; the Node.js 24 native Electron/Xvfb GUI step also passed in run 46454688147 using the simulated Harness. Windows-specific filesystem test handling is being verified separately.
 - No real Linux community Harness distribution or account/key balance end-to-end test has been performed here. The official upstream packaging script currently lists Mac/Windows targets only. See [LINUX.md](LINUX.md).
 
 The sections below record the previous 0.5.0 baseline.

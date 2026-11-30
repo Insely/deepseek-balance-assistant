@@ -1,6 +1,6 @@
 /** Read-only, bounded Linux desktop discovery. Never execute .desktop commands. */
 import { readdir, open, readlink } from 'node:fs/promises'
-import path from 'node:path'
+import { posix as path } from 'node:path'
 import { homedir } from 'node:os'
 
 const BRAND = /deepseek|harness/i

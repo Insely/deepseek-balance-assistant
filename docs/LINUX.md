@@ -25,14 +25,14 @@ Harness安装目录/
 先打开一次兼容的 Harness，完成 desktop profile 初始化，然后完整退出。把安装器放到可执行的本地目录：
 
 ```sh
-chmod +x Model-Balance-0.6.0-linux-x64.AppImage
-./Model-Balance-0.6.0-linux-x64.AppImage
+chmod +x Model-Balance-0.6.0-linux-x86_64.AppImage
+./Model-Balance-0.6.0-linux-x86_64.AppImage
 ```
 
 AppImage 依赖发行版的 FUSE 支持。如果提示 FUSE 缺失，优先用下方 tar.gz 解压版。也可以在空目录中解开**余额安装器**，再运行 AppRun：
 
 ```sh
-./Model-Balance-0.6.0-linux-x64.AppImage --appimage-extract
+./Model-Balance-0.6.0-linux-x86_64.AppImage --appimage-extract
 ./squashfs-root/AppRun
 ```
 
@@ -59,7 +59,7 @@ AppImage 依赖发行版的 FUSE 支持。如果提示 FUSE 缺失，优先用�
 也可以显式启动：
 
 ```sh
-DSH_DESKTOP_DIR="$HOME/Applications/deepseek-harness" ./Model-Balance-0.6.0-linux-x64.AppImage
+DSH_DESKTOP_DIR="$HOME/Applications/deepseek-harness" ./Model-Balance-0.6.0-linux-x86_64.AppImage
 ```
 
 ## 安装、更新和卸载
